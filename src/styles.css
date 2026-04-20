@@ -1,1 +1,59 @@
-/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --sms-primary: #2563eb;
+  --sms-secondary: #64748b;
+  --sms-success: #16a34a;
+  --sms-danger: #dc2626;
+  --sms-bg: #f3f6fb;
+  --sms-surface: #ffffff;
+  --sms-text: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--sms-text);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(37, 99, 235, 0.16),
+      transparent 25%
+    ),
+    radial-gradient(circle at 0% 100%, rgba(15, 23, 42, 0.09), transparent 22%),
+    var(--sms-bg);
+}
+
+.btn {
+  border-radius: 0.65rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--sms-primary);
+  border-color: var(--sms-primary);
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.card {
+  background: var(--sms-surface);
+}
+
+.page-shell {
+  min-height: calc(100vh - 70px);
+}

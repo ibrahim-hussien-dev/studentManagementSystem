@@ -1,56 +1,60 @@
-<nav class="navbar navbar-expand-lg custom-navbar">
-  <div class="container-fluid">
-    <!-- Logo -->
-    <a class="navbar-brand fw-bold" routerLink="/home"> Student.IO </a>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top app-navbar">
+  <div class="container">
+    <a
+      class="navbar-brand fw-semibold d-flex align-items-center gap-2"
+      routerLink="/home"
+    >
+      <i class="fa-solid fa-graduation-cap"></i>
+      EduTrack
+    </a>
 
-    <!-- Toggle -->
     <button
       class="navbar-toggler"
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Links -->
-    <div
-      class="collapse navbar-collapse justify-content-between"
-      id="navbarNav"
-    >
-      <!-- Left Links -->
-      <ul class="navbar-nav gap-2 ms-auto">
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul
+        class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0"
+      >
         <li class="nav-item">
           <a
-            class="nav-link custom-link"
+            class="nav-link px-3"
             routerLink="/home"
+            [routerLinkActiveOptions]="{ exact: true }"
             routerLinkActive="active-link"
           >
-            Home
+            <i class="fa-solid fa-house me-2"></i>Home
           </a>
         </li>
 
         <li class="nav-item">
           <a
-            class="nav-link custom-link"
+            class="nav-link px-3"
             routerLink="/students"
             routerLinkActive="active-link"
           >
-            Students
+            <i class="fa-solid fa-users me-2"></i>Students
           </a>
         </li>
 
         <li class="nav-item">
           <a
-            class="nav-link custom-link  text-white rounded"
+            class="btn btn-sm btn-primary ms-lg-2 px-3"
             routerLink="/add-student"
-            routerLinkActive="active-link"
+            routerLinkActive="active-button"
           >
-           &plus; Add Student
+            <i class="fa-solid fa-user-plus me-2"></i>Add Student
           </a>
         </li>
       </ul>
-
     </div>
   </div>
 </nav>

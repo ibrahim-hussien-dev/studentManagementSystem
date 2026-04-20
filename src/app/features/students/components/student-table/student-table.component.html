@@ -1,0 +1,60 @@
+<div class="table-responsive student-table-wrapper">
+  <table class="table table-striped table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th scope="col" class="sortable" (click)="onSortColumn('id')">
+          ID <span class="sort-icon">{{ getSortIcon("id") }}</span>
+        </th>
+        <th scope="col" class="sortable" (click)="onSortColumn('name')">
+          Name <span class="sort-icon">{{ getSortIcon("name") }}</span>
+        </th>
+        <th scope="col" class="sortable" (click)="onSortColumn('age')">
+          Age <span class="sort-icon">{{ getSortIcon("age") }}</span>
+        </th>
+        <th scope="col">Department</th>
+        <th scope="col" class="sortable" (click)="onSortColumn('gpa')">
+          GPA <span class="sort-icon">{{ getSortIcon("gpa") }}</span>
+        </th>
+        <th scope="col" class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>#{{ student.id }}</td>
+        <td>
+          <div class="fw-semibold">
+            {{ student.firstName }} {{ student.lastName }}
+          </div>
+          <small class="text-muted">{{ student.email }}</small>
+        </td>
+        <td>{{ student.age }}</td>
+        <td>
+          <span class="badge bg-primary-subtle text-primary-emphasis">{{
+            student.department
+          }}</span>
+        </td>
+        <td>
+          <span class="fw-semibold">{{ student.GPA }}</span>
+        </td>
+        <td>
+          <div class="d-flex justify-content-end gap-2">
+            <button
+              class="btn btn-sm btn-outline-primary"
+              (click)="onViewStudent(student.id)"
+            >
+              <i class="fa-solid fa-eye me-1"></i>
+              View
+            </button>
+            <button
+              class="btn btn-sm btn-outline-danger"
+              (click)="onDeleteStudent(student)"
+            >
+              <i class="fa-solid fa-trash me-1"></i>
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,52 @@
+.hero-card {
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
+  border: 1px solid #e8edf7;
+  box-shadow: 0 16px 32px rgba(16, 24, 40, 0.06);
+}
+
+.hero-title {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.stats-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stat-card {
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  background: #ffffff;
+  border: 1px solid #e4ebf8;
+}
+
+.stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.stat-card h3 {
+  margin: 0.2rem 0 0;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.card-elevated {
+  border-radius: 1rem;
+  box-shadow: 0 12px 24px rgba(16, 24, 40, 0.06);
+}
+
+.quick-student-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.quick-student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.12);
+}

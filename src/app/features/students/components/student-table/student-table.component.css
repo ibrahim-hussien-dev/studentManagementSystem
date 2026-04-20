@@ -1,0 +1,48 @@
+.student-table-wrapper {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.table thead th {
+  background: #f8faff;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-bottom-color: #e6ecf7;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody td {
+  vertical-align: middle;
+  border-color: #edf2fb;
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+th.sortable:hover {
+  background-color: #eff4ff;
+}
+
+.sort-icon {
+  font-size: 0.8rem;
+  margin-left: 0.25rem;
+  color: #64748b;
+}
+
+th.sortable .sort-icon {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+th.sortable:hover .sort-icon {
+  opacity: 1;
+}

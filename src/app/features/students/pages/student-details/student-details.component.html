@@ -1,0 +1,89 @@
+<section class="container py-4 py-lg-5">
+  <ng-container *ngIf="student$ | async as student; else notFound">
+    <div class="card border-0 details-card">
+      <div class="card-body p-4 p-lg-5">
+        <div
+          class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"
+        >
+          <div>
+            <p class="text-muted mb-2">Student Profile</p>
+            <h2 class="mb-1">{{ student.firstName }} {{ student.lastName }}</h2>
+            <span
+              class="badge"
+              [ngClass]="
+                student.isActive
+                  ? 'bg-success-subtle text-success-emphasis'
+                  : 'bg-danger-subtle text-danger-emphasis'
+              "
+            >
+              {{ student.isActive ? "Active" : "Inactive" }}
+            </span>
+          </div>
+          <a routerLink="/students" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Back to Students
+          </a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="info-box h-100">
+              <h5 class="section-title">
+                <i class="fa-solid fa-id-card me-2"></i>Personal Information
+              </h5>
+              <ul class="list-unstyled mb-0 mt-3">
+                <li><span>Student ID:</span> #{{ student.id }}</li>
+                <li><span>Age:</span> {{ student.age }}</li>
+                <li><span>Gender:</span> {{ student.gender | titlecase }}</li>
+                <li><span>Email:</span> {{ student.email }}</li>
+                <li><span>Phone:</span> {{ student.phone }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="info-box h-100">
+              <h5 class="section-title">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Academic
+                Information
+              </h5>
+              <ul class="list-unstyled mb-0 mt-3">
+                <li><span>Department:</span> {{ student.department }}</li>
+                <li><span>Level:</span> {{ student.level }}</li>
+                <li><span>GPA:</span> {{ student.GPA }}</li>
+                <li>
+                  <span>Enrollment Date:</span>
+                  {{ student.enrollmentDate | date }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="info-box">
+              <h5 class="section-title">
+                <i class="fa-solid fa-location-dot me-2"></i>Address
+              </h5>
+              <p class="mb-0 mt-3 text-muted">
+                {{ student.address }}, {{ student.city }}, {{ student.country }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #notFound>
+    <div class="card border-0 details-card">
+      <div class="card-body p-5 text-center">
+        <i class="fa-solid fa-circle-exclamation text-danger fs-2 mb-3"></i>
+        <h4 class="mb-2">Student Not Found</h4>
+        <p class="text-muted mb-4">
+          The requested student does not exist in the system.
+        </p>
+        <a routerLink="/students" class="btn btn-primary">Go to Students</a>
+      </div>
+    </div>
+  </ng-template>
+</section>

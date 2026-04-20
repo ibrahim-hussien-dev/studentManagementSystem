@@ -1,0 +1,222 @@
+<section class="container py-4 py-lg-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+      <div class="card border-0 form-card">
+        <div class="card-body p-4 p-lg-5">
+          <div
+            class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"
+          >
+            <div>
+              <h2 class="mb-1">Add New Student</h2>
+              <p class="text-muted mb-0">
+                Fill all required details to enroll a new student.
+              </p>
+            </div>
+            <a routerLink="/students" class="btn btn-outline-secondary">
+              <i class="fa-solid fa-arrow-left me-2"></i>
+              Back to Students
+            </a>
+          </div>
+
+          <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input
+                  class="form-control"
+                  formControlName="firstName"
+                  placeholder="Enter first name"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('firstName')"
+                >
+                  First name is required (min 2 chars).
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input
+                  class="form-control"
+                  formControlName="lastName"
+                  placeholder="Enter last name"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('lastName')"
+                >
+                  Last name is required (min 2 chars).
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Age</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="age"
+                />
+                <div class="invalid-feedback d-block" *ngIf="isInvalid('age')">
+                  Age must be between 16 and 60.
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Gender</label>
+                <select class="form-select" formControlName="gender">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Status</label>
+                <select class="form-select" formControlName="isActive">
+                  <option [ngValue]="true">Active</option>
+                  <option [ngValue]="false">Inactive</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="name@domain.com"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('email')"
+                >
+                  Please enter a valid email address.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input
+                  class="form-control"
+                  formControlName="phone"
+                  placeholder="+20 100 000 0000"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('phone')"
+                >
+                  Please enter a valid phone number.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Address</label>
+                <input
+                  class="form-control"
+                  formControlName="address"
+                  placeholder="Street and building"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('address')"
+                >
+                  Address is required (min 5 chars).
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">City</label>
+                <input
+                  class="form-control"
+                  formControlName="city"
+                  placeholder="City"
+                />
+                <div class="invalid-feedback d-block" *ngIf="isInvalid('city')">
+                  City is required.
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Country</label>
+                <input
+                  class="form-control"
+                  formControlName="country"
+                  placeholder="Country"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('country')"
+                >
+                  Country is required.
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Department</label>
+                <select class="form-select" formControlName="department">
+                  <option
+                    *ngFor="let department of departments"
+                    [value]="department"
+                  >
+                    {{ department }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Level</label>
+                <select class="form-select" formControlName="level">
+                  <option *ngFor="let level of levels" [value]="level">
+                    Level {{ level }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">GPA</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  formControlName="GPA"
+                />
+                <div class="invalid-feedback d-block" *ngIf="isInvalid('GPA')">
+                  GPA must be between 0.00 and 4.00.
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Enrollment Date</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  formControlName="enrollmentDate"
+                />
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="isInvalid('enrollmentDate')"
+                >
+                  Enrollment date is required.
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button
+                type="button"
+                class="btn btn-light border"
+                routerLink="/students"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary px-4">
+                <i class="fa-solid fa-floppy-disk me-2"></i>
+                Save Student
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
