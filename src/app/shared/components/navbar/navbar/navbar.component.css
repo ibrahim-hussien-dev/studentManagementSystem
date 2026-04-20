@@ -1,0 +1,82 @@
+/* Navbar Base */
+.custom-navbar {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Brand */
+.navbar-brand {
+  color: #fff !important;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+/* Links */
+.custom-link {
+  color: #ddd !important;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* Hover Effect */
+.custom-link:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Active Link */
+.active-link {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Animated underline */
+.custom-link::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  bottom: 4px;
+  width: 0%;
+  height: 2px;
+  background: #00d4ff;
+  transition: width 0.3s ease;
+}
+
+.custom-link:hover::after {
+  width: 80%;
+}
+
+/* Search */
+.custom-search {
+  border-radius: 20px;
+  border: none;
+  padding: 6px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.custom-search::placeholder {
+  color: #ccc;
+}
+
+/* Button */
+.custom-btn {
+  background: linear-gradient(45deg, #00d4ff, #007cf0);
+  border: none;
+  border-radius: 20px;
+  padding: 6px 18px;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.custom-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}

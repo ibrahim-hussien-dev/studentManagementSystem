@@ -1,10 +1,21 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './features/pages/home/home.component';
+import { StudentsComponent } from './features/pages/students/students.component';
+import { AddStudentComponent } from './features/pages/add-student/add-student.component';
+import { StudentDetailsComponent } from './features/pages/student-details/student-details.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent },
+  { path: 'students', component: StudentsComponent },
+  { path: 'add-student', component: AddStudentComponent },
+  { path: 'student/:id', component: StudentDetailsComponent },
+  { path: '**', redirectTo: 'home' },
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

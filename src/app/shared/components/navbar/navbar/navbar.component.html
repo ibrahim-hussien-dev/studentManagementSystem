@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" routerLink="/home"> Student.IO </a>
+
+    <!-- Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div
+      class="collapse navbar-collapse justify-content-between"
+      id="navbarNav"
+    >
+      <!-- Left Links -->
+      <ul class="navbar-nav gap-2 ms-auto">
+        <li class="nav-item">
+          <a
+            class="nav-link custom-link"
+            routerLink="/home"
+            routerLinkActive="active-link"
+          >
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link custom-link"
+            routerLink="/students"
+            routerLinkActive="active-link"
+          >
+            Students
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link custom-link  text-white rounded"
+            routerLink="/add-student"
+            routerLinkActive="active-link"
+          >
+           &plus; Add Student
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
